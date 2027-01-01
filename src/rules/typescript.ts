@@ -49,6 +49,22 @@ export const typeScriptOverride = defineConfig({
 		"no-new-symbol": "off",
 		"no-obj-calls": "off",
 		"no-redeclare": "off",
+		// Perfectionist sorts each side of call and construct signatures separately.
+		"no-restricted-syntax": [
+			"error",
+			{
+				message: "Place fields before call signatures.",
+				selector: "TSInterfaceBody > TSCallSignatureDeclaration ~ TSPropertySignature",
+			},
+			{
+				message: "Place fields, index signatures and call signatures before construct signatures.",
+				selector: "TSInterfaceBody > TSConstructSignatureDeclaration ~ :matches(TSPropertySignature, TSIndexSignature, TSCallSignatureDeclaration)",
+			},
+			{
+				message: "Place call and construct signatures before methods.",
+				selector: "TSInterfaceBody > TSMethodSignature ~ :matches(TSCallSignatureDeclaration, TSConstructSignatureDeclaration)",
+			},
+		],
 		"no-setter-return": "off",
 		"no-this-before-super": "off",
 		"no-undef": "off",

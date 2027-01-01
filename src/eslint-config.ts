@@ -281,6 +281,17 @@ const base = defineConfig({
 			ignoreCase: false,
 		}],
 		"perfectionist/sort-interfaces": ["error", {
+			// Perfectionist also treats function-valued properties as methods.
+			customGroups: [{
+				elementValuePattern: ".+",
+				groupName: "function-property",
+				selector: "method",
+			}],
+			groups: [
+				["property", "function-property"],
+				"index-signature",
+				"method",
+			],
 			ignoreCase: false,
 		}],
 		"perfectionist/sort-jsx-props": ["error", {
